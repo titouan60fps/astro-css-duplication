@@ -12,15 +12,11 @@
     >
       {{ isHighlighted ? 'Unhighlight' : 'Highlight' }}
     </button>
-    <AsyncTest />
   </div>
 </template>
 
 <script setup>
-import { defineAsyncComponent, ref } from 'vue';
-
-
-const AsyncTest = defineAsyncComponent(() => import('./Test.vue'));
+import { ref } from 'vue';
 
 const props = defineProps({
   icon: {

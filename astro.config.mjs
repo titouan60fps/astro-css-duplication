@@ -8,6 +8,7 @@ export default defineConfig({
     output: "server",
     adapter: node({ mode: "standalone" }),
     integrations: [vue()],
+    build: { inlineStylesheets: "never" },
     vite: {
         build: {
             cssCodeSplit: false,
