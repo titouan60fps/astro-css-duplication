@@ -1,16 +1,48 @@
 ---
-
+import "../styles/global.scss";
+import FeatureCard from "../components/FeatureCard.vue";
+import Test from "../components/Test.vue";
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Astro + Vue + SCSS</title>
+    </head>
+    <body>
+        <div class="container">
+            <h1 class="text-center">Welcome to Astro + Vue + SCSS</h1>
+            <p class="text-center mb-4">This project is configured with:</p>
+
+            <div class="features">
+                <FeatureCard client:load icon="🚀" title="Astro SSR Mode" description="Server-side rendering enabled" />
+
+                <FeatureCard client:load icon="⚡" title="Vue Integration" description="Vue.js support with components" />
+
+                <FeatureCard client:load icon="🎨" title="Global SCSS" description="Styles with SCSS preprocessing" />
+            </div>
+
+            <div class="text-center mt-4">
+                <button id="counter-btn">Click me!</button>
+                <p id="counter-display">Clicks: 0</p>
+            </div>
+        </div>
+
+        <script>
+            // Simple client-side interactivity
+            let clickCount = 0;
+            const btn = document.getElementById("counter-btn");
+            const display = document.getElementById("counter-display");
+
+            btn?.addEventListener("click", () => {
+                clickCount++;
+                if (display) {
+                    display.textContent = `Clicks: ${clickCount}`;
+                }
+            });
+        </script>
+    </body>
 </html>

@@ -1,5 +1,16 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import node from "@astrojs/node";
+import vue from "@astrojs/vue";
+import { defineConfig } from "astro/config";
 
 // https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+    output: "server",
+    adapter: node({ mode: "standalone" }),
+    integrations: [vue()],
+    vite: {
+        build: {
+            cssCodeSplit: false,
+        },
+    },
+});
